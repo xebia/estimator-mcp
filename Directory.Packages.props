@@ -33,7 +33,7 @@
   </ItemGroup>
 
   <ItemGroup Label="MCP">
-    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.1.0" />
+    <PackageVersion Include="ModelContextProtocol.AspNetCore" Version="2.4.1" />
   </ItemGroup>
 
   <ItemGroup Label="Logging">
