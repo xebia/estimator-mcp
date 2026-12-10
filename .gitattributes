@@ -1,0 +1,19 @@
+# Normalise line endings in the repository so that a checkout on Windows (or a
+# WSL mount with core.autocrlf set) cannot turn every file into a spurious
+# modification. Without this, CRLF/LF churn has repeatedly produced ~160-file
+# "changes" with zero content difference, which makes real diffs unreadable.
+* text=auto eol=lf
+
+# Shell scripts must stay LF-executable regardless of platform.
+*.sh text eol=lf
+
+# Keep binary assets out of any text conversion.
+*.png binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.db binary
+*.sqlite binary
+
+# Generated output should never be committed or diffed.
+*.log text eol=lf
