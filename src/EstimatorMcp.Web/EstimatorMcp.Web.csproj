@@ -25,6 +25,9 @@
     <PackageReference Include="Azure.Communication.Email" />
     <PackageReference Include="Serilog.AspNetCore" />
     <PackageReference Include="Serilog.Sinks.File" />
+    <!-- Forces the 10.0.16 servicing release of a transitively-referenced package;
+         see Directory.Packages.props. Not used directly in code. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
   </ItemGroup>
 
   <ItemGroup>
