@@ -5,9 +5,14 @@ updates:
   # covers every project under src/ and tests/.
   - package-ecosystem: nuget
     directory: "/"
+    # Daily, not weekly. An advisory should produce a PR the day it lands
+    # rather than up to a week later: the Dependency audit job fails CI on any
+    # vulnerable package, so the gap between publication and fix is a gap of
+    # red builds, which is what happened across Oct-Nov 2026. Grouping plus
+    # the majors rule below keep the PR count down, and open-pull-requests-limit
+    # bounds it regardless.
     schedule:
-      interval: weekly
-      day: monday
+      interval: daily
     open-pull-requests-limit: 5
     commit-message:
       prefix: chore
@@ -37,10 +42,19 @@ updates:
           - "xunit*"
           - "Microsoft.NET.Test.Sdk"
     ignore:
-      # ModelContextProtocol.AspNetCore 1.1.0 -> 2.x is a breaking major and is
-      # tracked as its own piece of work. Minor and patch updates still flow.
-      # Delete this block when that migration happens.
-      - dependency-name: "ModelContextProtocol*"
+      # Majors are deliberate work here, not a background chore. The standing
+      # example is ModelContextProtocol 1.x -> 2.x (#25): it needed a measured
+      # wire-level diff, a deployment plan and a rollback path, not a PR that
+      # goes green because nothing in this repo exercises the changed behaviour.
+      # Previously only ModelContextProtocol* was suppressed, so a major could
+      # still ride into a grouped PR - xunit.runner.visualstudio 3 -> 4 did.
+      #
+      # Trade-off, stated plainly: Dependabot applies ignore rules to security
+      # updates too, so a major that is the ONLY fix for an advisory will not be
+      # proposed. If the Dependency audit job goes red and no Dependabot PR
+      # appears for it, that is the signal - do the migration by hand, or
+      # comment this block out temporarily to let the major through.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
   # Keep the CI workflow's actions current. The first CI run already caught
